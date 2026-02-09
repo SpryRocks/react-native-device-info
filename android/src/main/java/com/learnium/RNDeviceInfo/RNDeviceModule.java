@@ -1,6 +1,5 @@
 package com.learnium.RNDeviceInfo;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
 import android.adservices.appsetid.AppSetId;
 import android.adservices.appsetid.AppSetIdManager;
@@ -25,7 +24,6 @@ import android.os.OutcomeReceiver;
 import android.os.PowerManager;
 import android.os.StatFs;
 import android.os.BatteryManager;
-import android.os.Debug;
 import android.os.Process;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -273,6 +271,9 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
     constants.put("brand", Build.BRAND);
     constants.put("model", Build.MODEL);
     constants.put("deviceType", deviceTypeResolver.getDeviceType().getValue());
+    if (android.os.Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        constants.put("mediaPerformanceClass", Build.VERSION.MEDIA_PERFORMANCE_CLASS);
+    }
 
     return constants;
   }
@@ -1133,7 +1134,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
       try {
         AppSetIdManager appSetIdManager = AppSetIdManager.get(getReactApplicationContext());
         appSetIdManager.getAppSetId(
-          getReactApplicationContext().getMainExecutor(), 
+          getReactApplicationContext().getMainExecutor(),
           new OutcomeReceiver<AppSetId, Exception>() {
             public void onResult(AppSetId appSetId) {
               System.err.println("RNDI: AppSetId success.");

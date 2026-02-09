@@ -1224,6 +1224,14 @@ export const isTablet = () =>
     getter: () => RNDeviceInfo.isTablet,
   });
 
+export const getMediaPerformanceClass = () =>
+  getSupportedPlatformInfoSync({
+    defaultValue: null,
+    supportedPlatforms: ['android'],
+    memoKey: 'mediaPerformanceClass',
+    getter: () => RNDeviceInfo.mediaPerformanceClass,
+  });
+
 /**
  * Returns true on Android devices that declare the low-RAM flag.
  *
@@ -2908,6 +2916,7 @@ export const DeviceInfo: DeviceInfoModule = {
   useBrightness,
   getSupportedMediaTypeList,
   getSupportedMediaTypeListSync,
+  getMediaPerformanceClass,
 };
 
 export default DeviceInfo;

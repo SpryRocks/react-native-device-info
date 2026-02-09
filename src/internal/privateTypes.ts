@@ -29,6 +29,7 @@ interface NativeConstants {
   model: string;
   systemName: string;
   systemVersion: string;
+  mediaPerformanceClass: number | null;
 }
 
 interface HiddenNativeMethods {
@@ -314,6 +315,7 @@ export interface DeviceInfoModule extends ExposedNativeMethods {
    */
   useBrightness: () => number | null;
   getAppSetId: () => Promise<AppSetIdInfo>;
+  getMediaPerformanceClass: () => number | null;
 }
 
 export type Getter<T> = (...args: any[]) => T;
